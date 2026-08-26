@@ -27,7 +27,7 @@ import { guessFileCategory } from '@/utils/format';
 /**
  * 单个图标的描述
  * Component:Ant Design Icon 组件
- * color:颜色(适配简约设计,采用低饱和色)
+ * color:颜色(适配冷灰主题,类型色略提高饱和度便于扫读)
  */
 interface IconDescriptor {
   Component: ComponentType<{ className?: string; style?: React.CSSProperties }>;
@@ -48,36 +48,36 @@ export function resolveFileIcon(name: string, isFolder: boolean, folderPath?: st
       folderPath !== undefined &&
       isRecycleBinDirectoryEntry({ type: 'directory', name, path: folderPath })
     ) {
-      return { Component: RestOutlined, color: '#6d7d8c' };
+      return { Component: RestOutlined, color: '#94a3b8' };
     }
-    return { Component: FolderOutlined, color: '#b38757' };
+    return { Component: FolderOutlined, color: '#3b82f6' };
   }
   const category = guessFileCategory(name);
   switch (category) {
     case 'image':
-      return { Component: FileImageOutlined, color: '#6f927c' };
+      return { Component: FileImageOutlined, color: '#16a34a' };
     case 'video':
-      return { Component: PlayCircleOutlined, color: '#8a7aa6' };
+      return { Component: PlayCircleOutlined, color: '#7c3aed' };
     case 'audio':
-      return { Component: SoundOutlined, color: '#846f96' };
+      return { Component: SoundOutlined, color: '#a855f7' };
     case 'pdf':
-      return { Component: FilePdfOutlined, color: '#b06358' };
+      return { Component: FilePdfOutlined, color: '#dc2626' };
     case 'word':
-      return { Component: FileWordOutlined, color: '#5c748c' };
+      return { Component: FileWordOutlined, color: '#2563eb' };
     case 'excel':
-      return { Component: FileExcelOutlined, color: '#6d8d78' };
+      return { Component: FileExcelOutlined, color: '#15803d' };
     case 'ppt':
-      return { Component: FilePptOutlined, color: '#bf845f' };
+      return { Component: FilePptOutlined, color: '#ea580c' };
     case 'archive':
-      return { Component: FileZipOutlined, color: '#8a8278' };
+      return { Component: FileZipOutlined, color: '#78716c' };
     case 'text':
       // Markdown 同样归到 text 分类,这里再细分一次
       return name.toLowerCase().endsWith('.md')
-        ? { Component: FileMarkdownOutlined, color: '#6a655e' }
-        : { Component: FileTextOutlined, color: '#6a655e' };
+        ? { Component: FileMarkdownOutlined, color: '#0f766e' }
+        : { Component: FileTextOutlined, color: '#64748b' };
     case 'code':
-      return { Component: CodeOutlined, color: '#5c748c' };
+      return { Component: CodeOutlined, color: '#0284c7' };
     default:
-      return { Component: FileOutlined, color: '#8a8278' };
+      return { Component: FileOutlined, color: '#94a3b8' };
   }
 }

@@ -16,8 +16,8 @@ body,
 
 body {
   margin: 0;
-  background: #fdfaf5;
-  color: #4f463c;
+  background: #f1f5f9;
+  color: #0f172a;
   font-family: Inter, 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -29,12 +29,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgba(168, 160, 148, 0.2);
+  background-color: rgba(100, 116, 139, 0.28);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(168, 160, 148, 0.34);
+  background-color: rgba(100, 116, 139, 0.45);
 }
 
 ::-webkit-scrollbar-track {
@@ -42,18 +42,18 @@ body {
 }
 
 .app-shell {
-  background: linear-gradient(180deg, #fefcf7 0%, #fdfaf5 100%);
+  background: #f1f5f9;
 }
 
 .app-shell__header {
-  min-height: 76px;
-  height: 76px;
-  padding: 0 32px;
+  min-height: 64px;
+  height: 64px;
+  padding: 0 28px;
   line-height: normal;
-  background: rgba(255, 254, 251, 0.92);
-  border-bottom: 1px solid rgba(245, 239, 229, 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid #e2e8f0;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .app-shell__brand {
@@ -61,14 +61,16 @@ body {
 }
 
 .app-shell__brand-mark {
-  width: 44px;
-  height: 44px;
-  border-radius: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   flex-shrink: 0;
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  color: #ffffff;
 }
 
 .app-shell__brand-copy {
-  min-height: 44px;
+  min-height: 40px;
 }
 
 .app-shell__header-actions {
@@ -76,7 +78,7 @@ body {
 }
 
 .app-shell__header-actions .ant-btn {
-  height: 40px;
+  height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -86,14 +88,19 @@ body {
 .toolbar-panel,
 .breadcrumbs-panel,
 .modern-file-table {
-  border: 1px solid #f5efe5;
-  border-radius: 20px;
-  background: rgba(255, 254, 251, 0.88);
-  box-shadow: 0 8px 22px rgba(79, 70, 60, 0.03);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .toolbar-panel {
   padding: 14px 16px;
+}
+
+.toolbar-search-input.ant-input-affix-wrapper {
+  border-radius: 8px;
+  background: #f8fafc;
 }
 
 .toolbar-panel .ant-btn {
@@ -101,24 +108,24 @@ body {
 }
 
 .toolbar-panel .ant-btn:not(.ant-btn-primary):not(.ant-btn-text) {
-  border-color: #f1e9dc;
-  background: #fffefb;
+  border-color: #e2e8f0;
+  background: #ffffff;
 }
 
 .toolbar-panel .ant-btn:not(.ant-btn-primary):not(.ant-btn-text):hover {
-  border-color: #e8dfd0;
-  background: #fcf8f0;
-  color: #4f463c;
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
 }
 
 .toolbar-panel .ant-btn-primary {
-  background: #5c748c;
-  border-color: #5c748c;
+  background: #2563eb;
+  border-color: #2563eb;
 }
 
 .toolbar-panel .ant-btn-primary:hover {
-  background: #526b84;
-  border-color: #526b84;
+  background: #1d4ed8;
+  border-color: #1d4ed8;
 }
 
 .breadcrumbs-panel {
@@ -129,7 +136,7 @@ body {
   display: flex;
   align-items: center;
   min-height: 24px;
-  color: #a8a094;
+  color: #64748b;
 }
 
 .breadcrumbs-panel .ant-breadcrumb ol {
@@ -170,12 +177,12 @@ body {
 }
 
 .breadcrumbs-panel .ant-breadcrumb-separator {
-  color: #d2cabd;
+  color: #cbd5e1;
 }
 
 .breadcrumbs-panel .ant-breadcrumb > span:last-child > .ant-breadcrumb-link,
 .breadcrumbs-panel .ant-breadcrumb > span:last-child > span {
-  color: #4f463c;
+  color: #0f172a;
   font-weight: 600;
 }
 
@@ -213,17 +220,17 @@ body {
 }
 
 .modern-file-table .ant-table-thead > tr > th {
-  background: #fdf8ef !important;
-  color: #a8a094 !important;
+  background: #f8fafc !important;
+  color: #64748b !important;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  border-bottom: 1px solid #f7f1e7 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
 }
 
 .modern-file-table .ant-table-tbody > tr > td {
-  border-bottom: 1px solid rgba(230, 221, 209, 0.35) !important;
-  color: #4f463c;
+  border-bottom: 1px solid #f1f5f9 !important;
+  color: #0f172a;
   transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -232,7 +239,7 @@ body {
 }
 
 .modern-file-table .ant-table-tbody > tr:hover > td {
-  background: #fdf8ef !important;
+  background: #f8fafc !important;
 }
 
 .file-row-trigger {
@@ -241,12 +248,12 @@ body {
   gap: 12px;
   min-height: 34px;
   cursor: pointer;
-  color: #4f463c;
+  color: #0f172a;
   transition: color 0.18s ease;
 }
 
 .file-row-trigger:hover {
-  color: #5c748c;
+  color: #2563eb;
 }
 
 .file-icon-chip {
@@ -255,9 +262,9 @@ body {
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 12px;
-  background: #fcf7ef;
-  border: 1px solid rgba(230, 221, 209, 0.45);
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
   flex-shrink: 0;
 }
 
@@ -275,18 +282,18 @@ body {
 }
 
 .file-actions .ant-btn {
-  border-radius: 10px;
-  color: #a8a094;
+  border-radius: 8px;
+  color: #64748b;
 }
 
 .file-actions .ant-btn:hover {
-  background: #f9f4ea !important;
-  color: #4f463c !important;
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
 }
 
 .file-actions .ant-btn-dangerous:hover {
-  background: #fcf0ec !important;
-  color: #b14f45 !important;
+  background: #fef2f2 !important;
+  color: #dc2626 !important;
 }
 
 .modern-file-table .ant-empty {
@@ -294,21 +301,21 @@ body {
 }
 
 .modern-file-table .ant-empty-description {
-  color: #a8a094;
+  color: #64748b;
   font-size: 14px;
 }
 
 .oss-drawer .ant-drawer-content,
 .upload-drawer .ant-drawer-content,
 .oss-modal .ant-modal-content {
-  background: #fffefb;
+  background: #ffffff;
 }
 
 .oss-drawer .ant-drawer-header,
 .upload-drawer .ant-drawer-header,
 .oss-modal .ant-modal-header {
-  background: #fffefb;
-  border-bottom: 1px solid #f7f1e7;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
   padding-inline: 24px;
 }
 
@@ -319,8 +326,8 @@ body {
 
 .oss-drawer .ant-drawer-footer,
 .upload-drawer .ant-drawer-footer {
-  border-top: 1px solid #f7f1e7;
-  background: #fffefb;
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
 }
 
 .oss-drawer .ant-alert,
@@ -338,8 +345,8 @@ body {
 }
 
 .oss-modal .ant-modal-content {
-  border-radius: 22px;
-  box-shadow: 0 14px 32px rgba(79, 70, 60, 0.06);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
   padding: 0;
   overflow: hidden;
 }
@@ -354,7 +361,7 @@ body {
 }
 
 .oss-modal .ant-modal-footer {
-  border-top: 1px solid #f7f1e7;
+  border-top: 1px solid #e2e8f0;
   margin-top: 20px;
   padding: 16px 24px 18px;
 }
@@ -366,17 +373,17 @@ body {
 /* ====== 移动端适配（< 768px，与 useIsMobile / Tailwind md 一致） ====== */
 @media (max-width: 767px) {
   .app-shell__header {
-    min-height: 60px;
-    height: 60px;
+    min-height: 56px;
+    height: 56px;
     padding: 0 12px;
     padding-left: max(12px, env(safe-area-inset-left));
     padding-right: max(12px, env(safe-area-inset-right));
   }
 
   .app-shell__brand-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
   }
 
   .app-shell__brand-copy {
@@ -397,7 +404,7 @@ body {
   .toolbar-panel,
   .breadcrumbs-panel,
   .modern-file-table {
-    border-radius: 14px;
+    border-radius: 10px;
   }
 
   .toolbar-panel {

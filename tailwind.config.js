@@ -9,14 +9,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        // 暖白纸感主题色板(再调浅版:几乎接近纯白,只留极淡奶色与极浅边线)
-        primary: '#5c748c',
-        paper: '#fffefb',
-        canvas: '#fdfaf5',
-        line: '#f5efe5',
-        ink: '#4f463c',
-        muted: '#a8a094',
-        hover: '#faf5ed',
+        // 冷灰画布 + 纯白卡片 + 蓝强调,接近常见云控制台观感
+        primary: '#2563eb',
+        paper: '#ffffff',
+        canvas: '#f1f5f9',
+        line: '#e2e8f0',
+        ink: '#0f172a',
+        muted: '#64748b',
+        hover: '#f8fafc',
       },
       fontFamily: {
         sans: [
@@ -35,11 +35,10 @@ export default {
         ],
       },
       boxShadow: {
-        paper: '0 12px 30px rgba(49, 42, 36, 0.06)',
-        float: '0 18px 40px rgba(49, 42, 36, 0.10)',
+        paper: '0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04)',
+        float: '0 12px 32px rgba(15, 23, 42, 0.10)',
       },
     },
   },
   plugins: [],
 };
-
