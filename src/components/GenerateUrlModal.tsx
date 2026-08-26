@@ -16,6 +16,37 @@ export interface GenerateUrlModalProps {
   onCancel: () => void;
 }
 
+/**
+ * HTTP 页面不是 Secure Context，`navigator.clipboard` 不可用；
+ * 用隐藏 textarea + execCommand 作为回退（需在用户点击回调里调用）。
+ */
+function copyTextToClipboard(text: string): Promise<void> {
+  if (typeof navigator !== 'undefined' && window.isSecureContext && navigator.clipboard?.writeText) {
+    return navigator.clipboard.writeText(text);
+  }
+
+  return new Promise((resolve, reject) => {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.left = '-9999px';
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    textarea.setSelectionRange(0, text.length);
+    try {
+      const ok = document.execCommand('copy');
+      if (ok) resolve();
+      else reject(new Error('execCommand copy failed'));
+    } catch (err) {
+      reject(err);
+    } finally {
+      document.body.removeChild(textarea);
+    }
+  });
+}
+
 export const GenerateUrlModal: React.FC<GenerateUrlModalProps> = ({
   open,
   fileName,
@@ -39,7 +70,7 @@ export const GenerateUrlModal: React.FC<GenerateUrlModalProps> = ({
   const handleCopy = useCallback(async () => {
     if (!generatedUrl) return;
     try {
-      await navigator.clipboard.writeText(generatedUrl);
+      await copyTextToClipboard(generatedUrl);
       message.success('已复制到剪贴板');
     } catch {
       message.error('复制失败，请手动复制');

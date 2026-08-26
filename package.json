@@ -5,7 +5,7 @@
   "type": "module",
   "description": "基于 React + Vite + TypeScript 的阿里云 OSS Web 端文件管理系统",
   "scripts": {
-    "dev": "vite",
+    "start": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "tsc -b --noEmit"
