@@ -702,8 +702,8 @@ const AppInner: React.FC = () => {
         className="app-shell__header flex items-center justify-between border-b border-line/80 bg-paper/90 backdrop-blur"
       >
         <div className="app-shell__brand flex min-w-0 items-center gap-3 leading-none md:gap-4">
-          <div className="app-shell__brand-mark flex items-center justify-center bg-primary/10 text-primary">
-            <CloudServerOutlined style={{ fontSize: isMobile ? 18 : 20 }} />
+          <div className="app-shell__brand-mark flex items-center justify-center">
+            <CloudServerOutlined style={{ fontSize: isMobile ? 16 : 18 }} />
           </div>
           <div className="app-shell__brand-copy flex min-w-0 flex-col justify-center gap-0.5 md:gap-1">
             <span className="truncate text-[17px] font-semibold tracking-[0.01em] text-ink md:text-[20px]">
@@ -870,7 +870,7 @@ const AppInner: React.FC = () => {
 
 /**
  * 应用根入口
- * - ConfigProvider:全局 Ant Design 主题(暖白纸感 + 雾蓝强调) + 中文语言包
+ * - ConfigProvider:全局 Ant Design 主题(冷灰画布 + 蓝强调) + 中文语言包
  *   (语言包缺省会导致排序表头 Tooltip、分页、Popconfirm 默认按钮等文案回退成英文)
  * - AntdApp:提供全局 message / notification API
  */
@@ -880,52 +880,53 @@ const App: React.FC = () => (
     theme={{
       algorithm: theme.defaultAlgorithm,
       token: {
-        colorPrimary: '#5c748c',
-        colorBgLayout: '#fdfaf5',
-        colorBgContainer: '#fffefb',
-        colorBgElevated: '#fffefb',
-        colorText: '#4f463c',
-        colorTextSecondary: '#a8a094',
-        colorBorder: '#f5efe5',
-        colorBorderSecondary: '#faf5ed',
-        colorFillAlter: '#fcf7ef',
-        colorFillSecondary: '#fdfaf3',
-        fontSize: 15,
-        borderRadius: 10,
-        borderRadiusLG: 14,
-        controlHeight: 40,
+        colorPrimary: '#2563eb',
+        colorInfo: '#2563eb',
+        colorBgLayout: '#f1f5f9',
+        colorBgContainer: '#ffffff',
+        colorBgElevated: '#ffffff',
+        colorText: '#0f172a',
+        colorTextSecondary: '#64748b',
+        colorBorder: '#e2e8f0',
+        colorBorderSecondary: '#f1f5f9',
+        colorFillAlter: '#f8fafc',
+        colorFillSecondary: '#f1f5f9',
+        fontSize: 14,
+        borderRadius: 8,
+        borderRadiusLG: 12,
+        controlHeight: 36,
         fontFamily:
           'Inter, SF Pro Display, SF Pro Text, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Segoe UI, sans-serif',
-        boxShadowSecondary: '0 12px 30px rgba(79, 70, 60, 0.04)',
+        boxShadowSecondary: '0 12px 32px rgba(15, 23, 42, 0.10)',
       },
       components: {
         Layout: {
-          headerBg: '#fffefb',
+          headerBg: '#ffffff',
         },
         Table: {
-          headerBg: '#fdf8ef',
-          headerColor: '#a8a094',
-          borderColor: '#f7f1e7',
-          rowHoverBg: '#fdf8ef',
-          cellPaddingBlock: 14,
+          headerBg: '#f8fafc',
+          headerColor: '#64748b',
+          borderColor: '#e2e8f0',
+          rowHoverBg: '#f8fafc',
+          cellPaddingBlock: 12,
           cellPaddingInline: 16,
         },
         Button: {
-          borderRadius: 12,
-          paddingInline: 16,
-          controlHeight: 38,
-          defaultBorderColor: '#f1e9dc',
-          defaultColor: '#6c645a',
+          borderRadius: 8,
+          paddingInline: 14,
+          controlHeight: 36,
+          defaultBorderColor: '#e2e8f0',
+          defaultColor: '#334155',
         },
         Drawer: {
           footerPaddingInline: 24,
           footerPaddingBlock: 16,
         },
         Modal: {
-          borderRadiusLG: 18,
+          borderRadiusLG: 14,
         },
         Input: {
-          controlHeight: 40,
+          controlHeight: 36,
         },
       },
     }}
